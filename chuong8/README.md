@@ -6,6 +6,7 @@
 | [`WebApi`](WebApi) | Web API ASP.NET Core dùng Dapper, có các API GET, POST, PUT, DELETE cho Category |
 | [`rest_api_console`](rest_api_console) | Chương trình Dart gọi API trong Terminal |
 | [`category_api_app`](category_api_app) | Ứng dụng Flutter hiển thị, thêm, sửa, xóa Category qua API |
+| [`jwt`](jwt) | Mục 8.7: Web API và ứng dụng Flutter có thêm đăng nhập bằng JWT Bearer |
 | [`bai_tap/WebApi`](bai_tap/WebApi) | Lời giải bài tập 2: thêm API tìm kiếm `GET api/category/search/{keyword}` |
 | [`bai_tap/search_console`](bai_tap/search_console) | Lời giải bài tập 3 |
 | [`bai_tap/category_api_app`](bai_tap/category_api_app) | Lời giải bài tập 4 |
@@ -49,6 +50,10 @@ cd category_api_app
 flutter pub get
 flutter run
 ```
+
+## 5. Bảo vệ API bằng JWT Bearer
+
+Thư mục [`jwt`](jwt) chứa bản có đăng nhập của `WebApi` và `category_api_app`: xem danh sách không cần đăng nhập, còn thêm, sửa, xóa phải gửi kèm token. Cách chạy nằm trong [`jwt/README.md`](jwt/README.md).
 
 ## Bài tập
 

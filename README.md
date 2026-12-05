@@ -9,8 +9,8 @@ Mã nguồn đi kèm đề cương môn Lập trình đa nền tảng, gồm hai
 
 ## Công nghệ sử dụng
 
-- Flutter, Dart: `sqflite`, `sqflite_common_ffi`, `path`, `http`, `flutter_dotenv`
-- ASP.NET Core Web API, Dapper
+- Flutter, Dart: `sqflite`, `sqflite_common_ffi`, `path`, `http`, `flutter_dotenv`, `flutter_secure_storage`
+- ASP.NET Core Web API, Dapper, JWT Bearer
 - SQL Server Express
 - Postman
 
@@ -30,6 +30,7 @@ Mã nguồn đi kèm đề cương môn Lập trình đa nền tảng, gồm hai
     ├── WebApi/                Web API ASP.NET Core
     ├── rest_api_console/      Dart gọi API trong Terminal
     ├── category_api_app/      Ứng dụng Flutter gọi API
+    ├── jwt/                   Web API và ứng dụng Flutter có đăng nhập (JWT Bearer)
     └── bai_tap/               Lời giải bài tập Chương 8
 ```
 
