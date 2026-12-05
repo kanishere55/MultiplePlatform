@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:path/path.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -9,7 +11,13 @@ void main() async {
   String path = join(await getDatabasesPath(), "store.db");
   Database db = await openDatabase(path);
 
-  Category category = Category(id: 0, name: 'SSD', description: 'Ổ cứng thể rắn');
+  //Nhập tên và mô tả từ bàn phím
+  stdout.write('Enter name: ');
+  String name = stdin.readLineSync()!;
+  stdout.write('Enter description: ');
+  String description = stdin.readLineSync()!;
+
+  Category category = Category(id: 0, name: name, description: description);
 
   //Cách 1: viết câu SQL
   // String sqlInsert =

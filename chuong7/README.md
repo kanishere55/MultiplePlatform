@@ -20,6 +20,8 @@ dart run delete_exp.dart
 dart run main.dart
 ```
 
+Khi chạy `insert_exp.dart`, chương trình hỏi tên và mô tả: gõ `SSD`, Enter, rồi `Solid State Drive`, Enter. Dòng mới nhận mã 4, `update_exp.dart` và `delete_exp.dart` sửa, xóa dòng có mã 4.
+
 Tệp `store.db` được tạo trong thư mục `.dart_tool/sqflite_common_ffi/databases`. Muốn chạy lại từ đầu thì xóa tệp này.
 
 ## Chạy ứng dụng Flutter
