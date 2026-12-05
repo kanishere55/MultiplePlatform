@@ -1,0 +1,23 @@
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+
+# Android
+local.properties
+.gradle/
+.kotlin/
+
+# .NET
+bin/
+obj/
+.vs/
+
+# Khac
+.vscode/
+*.db
+~$*
+Thumbs.db
