@@ -53,24 +53,7 @@ class _CategoryPageState extends State<CategoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-        actions: [
-          if (_email == null)
-            ElevatedButton.icon(
-              onPressed: _login,
-              label: Text('Login'),
-              icon: Icon(Icons.login),
-            )
-          else
-            ElevatedButton.icon(
-              onPressed: _logout,
-              label: Text('Logout'),
-              icon: Icon(Icons.logout),
-            ),
-          SizedBox(width: 8),
-        ],
-      ),
+      appBar: AppBar(title: Text(widget.title)),
       body: Column(
         children: [
           Padding(
@@ -122,6 +105,27 @@ class _CategoryPageState extends State<CategoryPage> {
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showForm(null),
         child: Icon(Icons.add),
+      ),
+      endDrawer: Drawer(
+        child: SafeArea(
+          child: Column(
+            children: [
+              if (_email == null) ...[
+                ElevatedButton.icon(
+                  onPressed: _login,
+                  label: Text('Login'),
+                  icon: Icon(Icons.login),
+                ),
+              ] else ...[
+                ElevatedButton.icon(
+                  onPressed: _logout,
+                  label: Text('Logout'),
+                  icon: Icon(Icons.logout),
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }

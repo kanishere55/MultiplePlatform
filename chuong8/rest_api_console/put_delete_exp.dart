@@ -19,7 +19,8 @@ Future<void> main() async {
     body: jsonEncode(obj.toMap()),
   );
   if (response.statusCode == 200) {
-    print("Update success ${response.body} rows");
+    int ret = int.parse(response.body);
+    print("Update success $ret rows");
   } else {
     print(response.statusCode);
   }
@@ -29,7 +30,8 @@ Future<void> main() async {
     headers: {'content-type': 'application/json'},
   );
   if (response.statusCode == 200) {
-    print("Delete success ${response.body} rows");
+    int ret = int.parse(response.body);
+    print("Delete success $ret rows");
   } else {
     print(response.statusCode);
   }

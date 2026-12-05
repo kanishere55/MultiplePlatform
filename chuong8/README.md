@@ -66,7 +66,7 @@ flutter pub get
 flutter run
 ```
 
-Xem danh sách không cần đăng nhập. Trước khi thêm, sửa, xóa, bấm nút Login ở góc trên bên phải và đăng nhập bằng tài khoản đã tạo ở bước 2; đăng nhập xong nút đổi thành Logout.
+Xem danh sách không cần đăng nhập. Trước khi thêm, sửa, xóa, bấm nút menu ở góc trên bên phải, chọn Login và đăng nhập bằng tài khoản đã tạo ở bước 2; đăng nhập xong menu hiện nút Logout.
 
 ## Thư viện dùng cho phần đăng nhập
 

@@ -5,11 +5,12 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 
 class CategoryRepository {
-  static Map<String, String> headers = {'content-type': 'application/json'};
-
   static Future<List<Category>> getCategories() async {
     String url = '${dotenv.env['API_URL']}/api/category';
-    var response = await http.get(Uri.parse(url), headers: headers);
+    var response = await http.get(
+      Uri.parse(url),
+      headers: {'content-type': 'application/json'},
+    );
     if (response.statusCode == 200) {
       List<dynamic> data = jsonDecode(response.body);
       return data.map((p) => Category.fromMap(p)).toList();
