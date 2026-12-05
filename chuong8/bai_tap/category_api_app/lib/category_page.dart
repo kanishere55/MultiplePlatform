@@ -14,11 +14,13 @@ class CategoryPage extends StatefulWidget {
 class _CategoryPageState extends State<CategoryPage> {
   List<Category> list = [];
   final keywordController = TextEditingController();
+  String? _email;
 
   @override
   void initState() {
     super.initState();
     _loadData();
+    _loadEmail();
   }
 
   void _loadData() async {
@@ -28,16 +30,24 @@ class _CategoryPageState extends State<CategoryPage> {
     });
   }
 
+  //Đọc email đã lưu, có email nghĩa là đã đăng nhập
+  void _loadEmail() async {
+    String? eml = await SessionHelper.email;
+    setState(() {
+      _email = eml;
+    });
+  }
+
   void _search() async {
     String keyword = keywordController.text.trim();
     if (keyword.isEmpty) {
       _loadData();
-      return;
+    } else {
+      var data = await CategoryRepository.search(keyword);
+      setState(() {
+        list = data;
+      });
     }
-    var data = await CategoryRepository.search(keyword);
-    setState(() {
-      list = data;
-    });
   }
 
   @override
@@ -46,8 +56,19 @@ class _CategoryPageState extends State<CategoryPage> {
       appBar: AppBar(
         title: Text(widget.title),
         actions: [
-          IconButton(onPressed: _login, icon: Icon(Icons.login)),
-          IconButton(onPressed: _logout, icon: Icon(Icons.logout)),
+          if (_email == null)
+            ElevatedButton.icon(
+              onPressed: _login,
+              label: Text('Login'),
+              icon: Icon(Icons.login),
+            )
+          else
+            ElevatedButton.icon(
+              onPressed: _logout,
+              label: Text('Logout'),
+              icon: Icon(Icons.logout),
+            ),
+          SizedBox(width: 8),
         ],
       ),
       body: Column(
@@ -151,53 +172,57 @@ class _CategoryPageState extends State<CategoryPage> {
     );
   }
 
-  void _login() {
-    Navigator.pushNamed(context, '/login');
+  void _login() async {
+    var result = await Navigator.pushNamed(context, '/login');
+    if (result == true) {
+      _loadEmail();
+    }
   }
 
   void _logout() async {
     await SessionHelper.delete();
-    _showMessage('Logout success');
+    setState(() {
+      _email = null;
+    });
   }
 
   void _showMessage(String msg) {
-    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 
   void _save(Category obj, bool isAdd) async {
     //Thêm, sửa cần token; chưa đăng nhập thì báo
     String? token = await SessionHelper.token;
-    if (token == null) {
+    if (token != null) {
+      int ret = isAdd
+          ? await CategoryRepository.add(obj, token)
+          : await CategoryRepository.edit(obj, token);
+      if (!mounted) return;
+      if (ret > 0) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(isAdd ? 'Insert success' : 'Update success')),
+        );
+        _loadData();
+        Navigator.pop(context);
+      }
+    } else {
       _showMessage('Please login');
-      return;
-    }
-    int ret = isAdd
-        ? await CategoryRepository.add(obj, token)
-        : await CategoryRepository.edit(obj, token);
-    if (!mounted) return;
-    if (ret > 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(isAdd ? 'Insert success' : 'Update success')),
-      );
-      _loadData();
-      Navigator.pop(context);
     }
   }
 
   void _delete(int id) async {
     String? token = await SessionHelper.token;
-    if (token == null) {
+    if (token != null) {
+      int ret = await CategoryRepository.delete(id, token);
+      if (!mounted) return;
+      if (ret > 0) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Delete success')));
+        _loadData();
+      }
+    } else {
       _showMessage('Please login');
-      return;
-    }
-    int ret = await CategoryRepository.delete(id, token);
-    if (!mounted) return;
-    if (ret > 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Delete success')),
-      );
-      _loadData();
     }
   }
 }

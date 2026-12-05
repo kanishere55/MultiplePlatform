@@ -45,22 +45,27 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _login() async {
-    String email = _emailController.text.trim();
     LoginResponse? response = await MemberRepository.login(
-      email,
+      _emailController.text.trim(),
       _passwordController.text,
     );
-    if (response != null && response.success) {
-      //Lưu token để dùng cho các lần gọi API sau
-      await SessionHelper.save(email, response.token!);
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(response.message)),
-      );
-      Navigator.pop(context, true);
+    if (response != null) {
+      if (response.success) {
+        //Lưu token để dùng cho các lần gọi API sau
+        await SessionHelper.save(_emailController.text.trim(), response.token!);
+        if (!mounted) return;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(response.message)));
+        Navigator.pop(context, true);
+      } else {
+        setState(() {
+          _error = response.message;
+        });
+      }
     } else {
       setState(() {
-        _error = response?.message ?? 'Login Failed';
+        _error = 'Invalid';
       });
     }
   }
