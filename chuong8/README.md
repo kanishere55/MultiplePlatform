@@ -26,7 +26,7 @@ Nếu SQL Server trên máy có tên khác thì sửa lại phần `Server`.
 
 ```
 cd WebApi
-dotnet run
+dotnet watch run
 ```
 
 API chạy tại `http://localhost:5228`, ví dụ `GET http://localhost:5228/api/category`.
@@ -56,7 +56,7 @@ Bài tập 1 dùng Postman gửi request đến `WebApi`. Các bài tập 2, 3, 
 
 ```
 cd bai_tap/WebApi
-dotnet run
+dotnet watch run
 ```
 
 ```
