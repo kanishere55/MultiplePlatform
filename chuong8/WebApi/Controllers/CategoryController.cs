@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WebApi.Models;
 
@@ -21,6 +22,7 @@ public class CategoryController : BaseController
     }
 
     //POST api/category
+    [Authorize]
     [HttpPost]
     public int Add(Category obj)
     {
@@ -28,6 +30,7 @@ public class CategoryController : BaseController
     }
 
     //PUT api/category
+    [Authorize]
     [HttpPut]
     public int Edit(Category obj)
     {
@@ -35,6 +38,7 @@ public class CategoryController : BaseController
     }
 
     //DELETE api/category/1
+    [Authorize]
     [HttpDelete("{id}")]
     public int Delete(short id)
     {

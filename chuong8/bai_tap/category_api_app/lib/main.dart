@@ -1,4 +1,5 @@
 import 'package:category_api_app/category_page.dart';
+import 'package:category_api_app/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -18,6 +19,7 @@ class MainApp extends StatelessWidget {
       initialRoute: '/',
       routes: {
         '/': (context) => CategoryPage(title: 'Category'),
+        '/login': (context) => LoginPage(title: 'Login'),
       },
     );
   }

@@ -1,5 +1,6 @@
 import 'package:category_api_app/category.dart';
 import 'package:category_api_app/category_repository.dart';
+import 'package:category_api_app/session_helper.dart';
 import 'package:flutter/material.dart';
 
 class CategoryPage extends StatefulWidget {
@@ -29,7 +30,13 @@ class _CategoryPageState extends State<CategoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: AppBar(
+        title: Text(widget.title),
+        actions: [
+          IconButton(onPressed: _login, icon: Icon(Icons.login)),
+          IconButton(onPressed: _logout, icon: Icon(Icons.logout)),
+        ],
+      ),
       body: ListView.builder(
         itemCount: list.length,
         itemBuilder: (context, index) {
@@ -107,10 +114,30 @@ class _CategoryPageState extends State<CategoryPage> {
     );
   }
 
+  void _login() {
+    Navigator.pushNamed(context, '/login');
+  }
+
+  void _logout() async {
+    await SessionHelper.delete();
+    _showMessage('Logout success');
+  }
+
+  void _showMessage(String msg) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
+
   void _save(Category obj, bool isAdd) async {
+    //Thêm, sửa cần token; chưa đăng nhập thì báo
+    String? token = await SessionHelper.token;
+    if (token == null) {
+      _showMessage('Please login');
+      return;
+    }
     int ret = isAdd
-        ? await CategoryRepository.add(obj)
-        : await CategoryRepository.edit(obj);
+        ? await CategoryRepository.add(obj, token)
+        : await CategoryRepository.edit(obj, token);
     if (!mounted) return;
     if (ret > 0) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -122,7 +149,12 @@ class _CategoryPageState extends State<CategoryPage> {
   }
 
   void _delete(int id) async {
-    int ret = await CategoryRepository.delete(id);
+    String? token = await SessionHelper.token;
+    if (token == null) {
+      _showMessage('Please login');
+      return;
+    }
+    int ret = await CategoryRepository.delete(id, token);
     if (!mounted) return;
     if (ret > 0) {
       ScaffoldMessenger.of(context).showSnackBar(

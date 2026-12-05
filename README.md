@@ -26,11 +26,10 @@ Mã nguồn đi kèm đề cương môn Lập trình đa nền tảng, gồm hai
 │   ├── category_app/          Ứng dụng Flutter dùng SQLite
 │   └── bai_tap/               Lời giải bài tập Chương 7
 └── chuong8/
-    ├── Store.sql              Script tạo cơ sở dữ liệu
-    ├── WebApi/                Web API ASP.NET Core
+    ├── Store.sql              Script tạo cơ sở dữ liệu (bảng Category, Member)
+    ├── WebApi/                Web API ASP.NET Core, có đăng nhập bằng JWT Bearer
     ├── rest_api_console/      Dart gọi API trong Terminal
-    ├── category_api_app/      Ứng dụng Flutter gọi API
-    ├── jwt/                   Web API và ứng dụng Flutter có đăng nhập (JWT Bearer)
+    ├── category_api_app/      Ứng dụng Flutter gọi API, có trang đăng nhập
     └── bai_tap/               Lời giải bài tập Chương 8
 ```
 

@@ -8,6 +8,8 @@ public class SiteProvider : BaseProvider
 
     //Fields
     CategoryRepository? category;
+    MemberRepository? member;
     //Properties
     public CategoryRepository Category => category ??= new CategoryRepository(Connection);
+    public MemberRepository Member => member ??= new MemberRepository(Connection);
 }

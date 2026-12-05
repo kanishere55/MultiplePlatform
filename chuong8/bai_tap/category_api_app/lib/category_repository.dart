@@ -17,11 +17,15 @@ class CategoryRepository {
     throw Exception('Not found data ${response.statusCode}');
   }
 
-  static Future<int> add(Category obj) async {
+  //Thêm, sửa, xóa cần đăng nhập nên gửi kèm token
+  static Future<int> add(Category obj, String token) async {
     String url = '${dotenv.env['API_URL']}/api/category';
     var response = await http.post(
       Uri.parse(url),
-      headers: headers,
+      headers: {
+        'content-type': 'application/json',
+        'authorization': 'Bearer $token',
+      },
       body: jsonEncode(obj.toMap()),
     );
     if (response.statusCode == 200) {
@@ -30,11 +34,14 @@ class CategoryRepository {
     throw Exception('Insert failed ${response.statusCode}');
   }
 
-  static Future<int> edit(Category obj) async {
+  static Future<int> edit(Category obj, String token) async {
     String url = '${dotenv.env['API_URL']}/api/category';
     var response = await http.put(
       Uri.parse(url),
-      headers: headers,
+      headers: {
+        'content-type': 'application/json',
+        'authorization': 'Bearer $token',
+      },
       body: jsonEncode(obj.toMap()),
     );
     if (response.statusCode == 200) {
@@ -43,9 +50,15 @@ class CategoryRepository {
     throw Exception('Update failed ${response.statusCode}');
   }
 
-  static Future<int> delete(int id) async {
+  static Future<int> delete(int id, String token) async {
     String url = '${dotenv.env['API_URL']}/api/category/$id';
-    var response = await http.delete(Uri.parse(url), headers: headers);
+    var response = await http.delete(
+      Uri.parse(url),
+      headers: {
+        'content-type': 'application/json',
+        'authorization': 'Bearer $token',
+      },
+    );
     if (response.statusCode == 200) {
       return int.parse(response.body);
     }
