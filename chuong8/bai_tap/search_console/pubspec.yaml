@@ -1,0 +1,6 @@
+name: search_console
+version: 1.0.0
+environment:
+  sdk: '^3.12.0'
+dependencies:
+  http: ^1.6.0
