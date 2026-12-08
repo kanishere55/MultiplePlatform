@@ -17,10 +17,14 @@ dart run select_exp.dart
 dart run insert_exp.dart
 dart run update_exp.dart
 dart run delete_exp.dart
+dart run datetime_exp.dart
+dart run conflict_exp.dart
 dart run main.dart
 ```
 
 Khi chạy `insert_exp.dart`, chương trình hỏi tên và mô tả: gõ `SSD`, Enter, rồi `Solid State Drive`, Enter. Dòng mới nhận mã 4, `update_exp.dart` và `delete_exp.dart` sửa, xóa dòng có mã 4.
+
+`datetime_exp.dart` tạo bảng `Product` (cột `createdDate` lưu ngày giờ dạng TEXT) và in ngày giờ ở dạng chuỗi SQLite lưu và dạng `DateTime` của Dart. `conflict_exp.dart` dùng bảng `Product` đó: thêm sản phẩm đã có thì bỏ qua (`INSERT OR IGNORE`), nhập thêm hàng cho sản phẩm đã có thì cộng số lượng (`ON CONFLICT ... DO UPDATE`).
 
 Tệp `store.db` được tạo trong thư mục `.dart_tool/sqflite_common_ffi/databases`. Muốn chạy lại từ đầu thì xóa tệp này.
 
